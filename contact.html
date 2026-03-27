@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Flour & Flame</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2C2C2C;
+            --accent: #D4A373;
+            --bg-soft: #FAFAF5;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-soft);
+            color: var(--primary);
+        }
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: white;
+            border: 1px solid #E5E7EB;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+        .form-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(212, 163, 115, 0.1);
+        }
+        .contact-info-card {
+            background: white;
+            border-left: 4px solid var(--accent);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="text-2xl font-bold tracking-tighter text-stone-800">
+                FLOUR <span class="text-[#D4A373]">&</span> FLAME
+            </a>
+            
+            <div class="hidden md:flex space-x-8 text-sm font-medium uppercase tracking-widest">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About Us</a>
+                <a href="products.html" class="nav-link">Products</a>
+                <a href="contact.html" class="nav-link text-[#D4A373]">Contact</a>
+            </div>
+
+            <div class="md:hidden">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="py-16 text-center bg-stone-50 border-b border-stone-200">
+        <h1 class="text-5xl font-bold text-stone-800 mb-4">Contact Us</h1>
+        <p class="text-stone-500 max-w-lg mx-auto italic font-serif text-lg">We'd love to hear from you. Whether it's a special order or just a hello.</p>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-20">
+        <div class="grid lg:grid-cols-2 gap-20">
+            
+            <!-- Contact Form -->
+            <section>
+                <h2 class="text-3xl font-bold mb-8 text-stone-800">Send a Message</h2>
+                <form action="#" method="POST" class="space-y-6" onsubmit="event.preventDefault(); document.getElementById('success-msg').classList.remove('hidden'); this.reset();">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest font-bold text-stone-500 mb-2">Full Name</label>
+                            <input type="text" class="form-input" placeholder="John Doe" required>
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest font-bold text-stone-500 mb-2">Email Address</label>
+                            <input type="email" class="form-input" placeholder="john@example.com" required>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest font-bold text-stone-500 mb-2">Subject</label>
+                        <select class="form-input appearance-none">
+                            <option>General Inquiry</option>
+                            <option>Special Cake Order</option>
+                            <option>Wholesale Partnerships</option>
+                            <option>Feedback</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest font-bold text-stone-500 mb-2">Message</label>
+                        <textarea rows="6" class="form-input resize-none" placeholder="Tell us what's on your mind..." required></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-[#2C2C2C] text-white py-4 rounded-lg font-bold uppercase tracking-widest hover:bg-[#D4A373] transition duration-300">
+                        Send Message
+                    </button>
+                    <div id="success-msg" class="hidden p-4 bg-green-50 text-green-700 rounded-lg text-sm font-medium border border-green-200">
+                        Thank you! Your message has been sent. We'll get back to you soon.
+                    </div>
+                </form>
+            </section>
+
+            <!-- Bakery Details & Map -->
+            <section class="space-y-12">
+                <div>
+                    <h2 class="text-3xl font-bold mb-8 text-stone-800">Our Bakery</h2>
+                    <div class="space-y-6">
+                        <div class="contact-info-card p-6 rounded-lg shadow-sm">
+                            <h4 class="text-xs uppercase tracking-widest font-bold text-[#D4A373] mb-2">Location</h4>
+                            <p class="text-stone-700">123 Hearthside Alley, Baker's District<br>New York, NY 10001</p>
+                        </div>
+                        <div class="contact-info-card p-6 rounded-lg shadow-sm">
+                            <h4 class="text-xs uppercase tracking-widest font-bold text-[#D4A373] mb-2">Contact Details</h4>
+                            <p class="text-stone-700">Phone: (555) 123-4567</p>
+                            <p class="text-stone-700">Email: hello@flourandflame.com</p>
+                        </div>
+                        <div class="contact-info-card p-6 rounded-lg shadow-sm">
+                            <h4 class="text-xs uppercase tracking-widest font-bold text-[#D4A373] mb-2">Hours</h4>
+                            <p class="text-stone-700">Tue - Sun: 7:00 AM - 4:00 PM</p>
+                            <p class="text-stone-700">Mon: Closed for deep cleaning</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map Placeholder -->
+                <div class="rounded-2xl overflow-hidden shadow-md border border-stone-200 h-64 grayscale hover:grayscale-0 transition duration-500">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193595.15830869428!2d-74.119763973046!3d40.69766374874431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY!5e0!3m2!1sen!2sus!4v1678901234567!5m2!1sen!2sus" 
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                    </iframe>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#2C2C2C] text-stone-400 py-16 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-2">
+                <a href="index.html" class="text-2xl font-bold tracking-tighter text-white mb-6 block">
+                    FLOUR <span class="text-[#D4A373]">&</span> FLAME
+                </a>
+                <p class="max-w-xs mb-6">
+                    Join our sourdough journey. Follow us for baking tips and daily specials.
+                </p>
+                <div class="flex space-x-4">
+                    <span class="hover:text-white cursor-pointer">Instagram</span>
+                    <span class="hover:text-white cursor-pointer">Facebook</span>
+                </div>
+            </div>
+            <div>
+                <h5 class="text-white font-bold mb-4">Quick Links</h5>
+                <ul class="text-sm space-y-2">
+                    <li><a href="index.html" class="hover:text-[#D4A373]">Home</a></li>
+                    <li><a href="about.html" class="hover:text-[#D4A373]">Our Story</a></li>
+                    <li><a href="products.html" class="hover:text-[#D4A373]">Boulangerie</a></li>
+                    <li><a href="contact.html" class="hover:text-[#D4A373]">Say Hello</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-white font-bold mb-4">Newsletter</h5>
+                <p class="text-xs mb-4">Get the aroma of fresh bread in your inbox.</p>
+                <div class="flex">
+                    <input type="text" placeholder="Email" class="bg-stone-800 border-none rounded-l-md px-4 py-2 text-sm w-full outline-none focus:ring-1 focus:ring-[#D4A373]">
+                    <button class="bg-[#D4A373] text-[#2C2C2C] px-4 py-2 rounded-r-md text-xs font-bold uppercase">Join</button>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto border-t border-stone-800 mt-12 pt-8 text-center text-xs tracking-widest uppercase">
+            &copy; 2025 Flour & Flame Bakery. All Rights Reserved.
+        </div>
+    </footer>
+
+</body>
+</html>

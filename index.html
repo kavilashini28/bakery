@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flour & Flame | Artisanal Wood-Fired Bakery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2C2C2C;
+            --accent: #D4A373;
+            --accent-light: #E9D8C5;
+            --bg-soft: #FAFAF5;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-soft);
+            color: var(--primary);
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1517433367423-c7e5b0f35086?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .product-card-hover:hover img {
+            transform: scale(1.05);
+        }
+        .btn-primary {
+            background-color: var(--primary);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: var(--accent);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-stone-200 transition-all duration-300" id="mainNav">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="text-2xl font-bold tracking-tighter text-stone-800">
+                FLOUR <span class="text-[#D4A373]">&</span> FLAME
+            </a>
+            
+            <div class="hidden md:flex space-x-8 text-sm font-medium uppercase tracking-widest">
+                <a href="index.html" class="nav-link text-[#D4A373]">Home</a>
+                <a href="about.html" class="nav-link">About Us</a>
+                <a href="products.html" class="nav-link">Products</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+
+            <button class="md:hidden text-stone-800">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section h-screen flex items-center justify-center text-center text-white px-6">
+        <div class="max-w-3xl">
+            <span class="uppercase tracking-[0.3em] text-sm mb-4 block font-semibold text-[#D4A373]">Established 2015</span>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">Freshly Baked Happiness Every Day</h1>
+            <p class="text-lg md:text-xl mb-10 text-stone-200 font-light max-w-xl mx-auto">Discover the authentic taste of tradition with our hand-kneaded sourdough and wood-fired pastries.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="products.html" class="btn-primary px-10 py-4 rounded-full font-bold uppercase tracking-widest text-sm">View Products</a>
+                <a href="about.html" class="bg-white/10 backdrop-blur-md border border-white/30 hover:bg-white/20 px-10 py-4 rounded-full font-bold uppercase tracking-widest text-sm transition-all">Our Story</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Welcome Section -->
+    <section class="py-24 px-6 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div class="reveal">
+                <h2 class="text-xs uppercase tracking-[0.4em] text-[#D4A373] font-bold mb-4">The Bakery</h2>
+                <h3 class="text-4xl md:text-5xl font-bold text-stone-800 mb-6">Welcome to Flour & Flame</h3>
+                <p class="text-stone-600 leading-relaxed mb-6 text-lg">
+                    Located in the heart of the district, Flour & Flame is more than just a bakery; it's a celebration of artisanal craftsmanship. We combine heirloom grains with modern flavor profiles to create textures and tastes that linger long after the last crumb is gone.
+                </p>
+                <p class="text-stone-600 leading-relaxed mb-8">
+                    Every loaf is fermented for 24 hours, ensuring a complex flavor and a crust that sings. Step inside and let the aroma of roasting flour guide you home.
+                </p>
+                <a href="about.html" class="text-stone-800 font-bold border-b-2 border-[#D4A373] pb-1 hover:text-[#D4A373] transition-colors">Learn more about us</a>
+            </div>
+            <div class="relative reveal" style="transition-delay: 200ms;">
+                <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1026&q=80" 
+                     alt="Fresh Bread" class="rounded-lg shadow-2xl">
+                <div class="absolute -bottom-6 -right-6 bg-[#D4A373] p-8 rounded-lg hidden lg:block">
+                    <p class="text-white font-serif italic text-xl">"Baked with fire,<br>served with love."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="py-24 px-6 bg-[#FAFAF5]">
+        <div class="max-w-7xl mx-auto text-center mb-16">
+            <h2 class="text-xs uppercase tracking-[0.4em] text-[#D4A373] font-bold mb-4">From the Oven</h2>
+            <h3 class="text-4xl md:text-5xl font-bold text-stone-800">Featured Favorites</h3>
+        </div>
+
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10">
+            <!-- Product 1 -->
+            <div class="reveal product-card-hover group cursor-pointer" style="transition-delay: 100ms;">
+                <div class="overflow-hidden rounded-2xl mb-6 shadow-sm">
+                    <img src="images/sourdough.jpg"/photo-1585478259715-876acc5be8eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Sourdough"> class="w-full h-80 object-cover transition duration-700">
+                </div>
+                <h4 class="text-xl font-bold text-stone-800 mb-2">Artisan Sourdough</h4>
+                <p class="text-stone-500 mb-4">Our 24-hour fermented signature loaf with a thick, caramelized crust.</p>
+                <span class="text-[#D4A373] font-bold tracking-widest text-sm">$8.50</span>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="reveal product-card-hover group cursor-pointer" style="transition-delay: 200ms;">
+                <div class="overflow-hidden rounded-2xl mb-6 shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Pastries" class="w-full h-80 object-cover transition duration-700">
+                </div>
+                <h4 class="text-xl font-bold text-stone-800 mb-2">Butter Croissants</h4>
+                <p class="text-stone-500 mb-4">Flaky, golden layers made with 100% grass-fed French butter.</p>
+                <span class="text-[#D4A373] font-bold tracking-widest text-sm">$4.50</span>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="reveal product-card-hover group cursor-pointer" style="transition-delay: 300ms;">
+                <div class="overflow-hidden rounded-2xl mb-6 shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Cakes" class="w-full h-80 object-cover transition duration-700">
+                </div>
+                <h4 class="text-xl font-bold text-stone-800 mb-2">Sea Salt Brownie Cake</h4>
+                <p class="text-stone-500 mb-4">Decadent dark chocolate topped with hand-harvested sea salt.</p>
+                <span class="text-[#D4A373] font-bold tracking-widest text-sm">$32.00</span>
+            </div>
+        </div>
+
+        <div class="text-center mt-16">
+            <a href="products.html" class="inline-block border-2 border-stone-800 text-stone-800 px-12 py-4 rounded-full font-bold uppercase tracking-widest text-sm hover:bg-stone-800 hover:text-white transition-all">View Full Menu</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#2C2C2C] text-stone-400 py-20 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-2">
+                <a href="index.html" class="text-2xl font-bold tracking-tighter text-white mb-6 block">
+                    FLOUR <span class="text-[#D4A373]">&</span> FLAME
+                </a>
+                <p class="max-w-xs mb-8">
+                    Artisanal baking rooted in tradition, fueled by fire, and served to the community with pride.
+                </p>
+                <div class="flex space-x-6 text-white">
+                    <a href="#" class="hover:text-[#D4A373] transition-colors">Instagram</a>
+                    <a href="#" class="hover:text-[#D4A373] transition-colors">Facebook</a>
+                    <a href="#" class="hover:text-[#D4A373] transition-colors">Twitter</a>
+                </div>
+            </div>
+            <div>
+                <h5 class="text-white font-bold mb-6 uppercase tracking-widest text-sm">Visit Us</h5>
+                <p class="text-sm leading-loose mb-4">
+                    123 Hearthside Alley<br>
+                    Baker's District, NY 10001
+                </p>
+                <p class="text-sm">
+                    (555) 123-4567<br>
+                    hello@flourandflame.com
+                </p>
+            </div>
+            <div>
+                <h5 class="text-white font-bold mb-6 uppercase tracking-widest text-sm">Hours</h5>
+                <ul class="text-sm space-y-2">
+                    <li class="flex justify-between"><span>Tue - Fri</span> <span>7am - 4pm</span></li>
+                    <li class="flex justify-between"><span>Sat - Sun</span> <span>8am - 3pm</span></li>
+                    <li class="flex justify-between text-stone-600"><span>Mon</span> <span>Closed</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto border-t border-stone-800 mt-20 pt-8 flex flex-col md:flex-row justify-between items-center text-xs tracking-widest uppercase">
+            <p>&copy; 2025 Flour & Flame Bakery. Crafted with passion.</p>
+            <div class="mt-4 md:mt-0 flex space-x-8">
+                <a href="index.html" class="hover:text-white">Home</a>
+                <a href="about.html" class="hover:text-white">About</a>
+                <a href="products.html" class="hover:text-white">Products</a>
+                <a href="contact.html" class="hover:text-white">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Reveal elements on scroll
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        
+        // Initial check on load
+        window.onload = function() {
+            reveal();
+            
+            // Navbar transparent to solid on scroll
+            window.onscroll = function() {
+                var nav = document.getElementById('mainNav');
+                if (window.pageYOffset > 50) {
+                    nav.classList.add('bg-white/95', 'shadow-md');
+                    nav.classList.remove('bg-white/80');
+                } else {
+                    nav.classList.remove('bg-white/95', 'shadow-md');
+                    nav.classList.add('bg-white/80');
+                }
+            };
+        };
+    </script>
+
+</body>
+</html>

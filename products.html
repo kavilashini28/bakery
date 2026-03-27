@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Products | Flour & Flame</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2C2C2C;
+            --accent: #D4A373;
+            --bg-soft: #FAFAF5;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-soft);
+            color: var(--primary);
+        }
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .product-card {
+            background: white;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .product-image-container {
+            overflow: hidden;
+            position: relative;
+        }
+        .product-image {
+            transition: transform 0.6s ease;
+        }
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+        .category-btn {
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        .category-btn:hover, .category-btn.active {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="text-2xl font-bold tracking-tighter text-stone-800">
+                FLOUR <span class="text-[#D4A373]">&</span> FLAME
+            </a>
+            
+            <div class="hidden md:flex space-x-8 text-sm font-medium uppercase tracking-widest">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About Us</a>
+                <a href="products.html" class="nav-link text-[#D4A373]">Products</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+
+            <div class="md:hidden">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="py-16 text-center bg-stone-50 border-b border-stone-200">
+        <h1 class="text-5xl font-bold text-stone-800 mb-4">Our Products</h1>
+        <p class="text-stone-500 max-w-lg mx-auto italic font-serif text-lg">Hand-kneaded, wood-fired, and baked with love every single morning.</p>
+    </header>
+
+    <!-- Product Section -->
+    <section class="max-w-7xl mx-auto px-6 py-12">
+        
+        <!-- Category Filter -->
+        <div class="flex flex-wrap justify-center gap-4 mb-16">
+            <button class="category-btn active px-8 py-2 rounded-full text-sm font-semibold tracking-widest uppercase">All</button>
+            <button class="category-btn px-8 py-2 rounded-full text-sm font-semibold tracking-widest uppercase">Bread</button>
+            <button class="category-btn px-8 py-2 rounded-full text-sm font-semibold tracking-widest uppercase">Pastries</button>
+            <button class="category-btn px-8 py-2 rounded-full text-sm font-semibold tracking-widest uppercase">Cakes</button>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+            
+           <!-- Product 1: Bread -->
+<div class="product-card group rounded-2xl overflow-hidden shadow-sm">
+    <div class="product-image-container h-72">
+        <img src="images/cap.jpg" 
+             alt="Signature Sourdough"
+             class="product-image w-full h-full object-cover"
+             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1587241321921-91a834d6d191?auto=format&fit=crop&w=800&q=80';">
+    </div>
+    <div class="p-6 text-center">
+        <span class="text-xs uppercase tracking-widest text-stone-400 font-bold mb-2 block">Bread</span>
+        <h3 class="text-xl font-bold text-stone-800 mb-2">Signature Sourdough</h3>
+        <p class="text-[#D4A373] font-bold text-lg mb-4">$8.50</p>
+        <button class="w-full bg-[#2C2C2C] text-white py-3 rounded-lg text-sm font-bold uppercase tracking-widest hover:bg-[#D4A373] transition duration-300">Order Now</button>
+    </div>
+</div>
+            <!-- Product 2: Pastries -->
+            <div class="product-card group rounded-2xl overflow-hidden shadow-sm">
+                <div class="product-image-container h-72">
+                    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Croissants" class="product-image w-full h-full object-cover">
+                </div>
+                <div class="p-6 text-center">
+                    <span class="text-xs uppercase tracking-widest text-stone-400 font-bold mb-2 block">Pastries</span>
+                    <h3 class="text-xl font-bold text-stone-800 mb-2">Honey Glazed Croissant</h3>
+                    <p class="text-[#D4A373] font-bold text-lg mb-4">$4.25</p>
+                    <button class="w-full bg-[#2C2C2C] text-white py-3 rounded-lg text-sm font-bold uppercase tracking-widest hover:bg-[#D4A373] transition duration-300">Order Now</button>
+                </div>
+            </div>
+
+            <!-- Product 3: Cakes -->
+            <div class="product-card group rounded-2xl overflow-hidden shadow-sm">
+                <div class="product-image-container h-72">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Chocolate Cake" class="product-image w-full h-full object-cover">
+                </div>
+                <div class="p-6 text-center">
+                    <span class="text-xs uppercase tracking-widest text-stone-400 font-bold mb-2 block">Cakes</span>
+                    <h3 class="text-xl font-bold text-stone-800 mb-2">Midnight Cocoa Cake</h3>
+                    <p class="text-[#D4A373] font-bold text-lg mb-4">$35.00</p>
+                    <button class="w-full bg-[#2C2C2C] text-white py-3 rounded-lg text-sm font-bold uppercase tracking-widest hover:bg-[#D4A373] transition duration-300">Order Now</button>
+                </div>
+            </div>
+
+            <!-- Product 4: Bread -->
+            <div class="product-card group rounded-2xl overflow-hidden shadow-sm">
+                <div class="product-image-container h-72">
+                    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Baguette" class="product-image w-full h-full object-cover">
+                </div>
+                <div class="p-6 text-center">
+                    <span class="text-xs uppercase tracking-widest text-stone-400 font-bold mb-2 block">Bread</span>
+                    <h3 class="text-xl font-bold text-stone-800 mb-2">French Baguette</h3>
+                    <p class="text-[#D4A373] font-bold text-lg mb-4">$3.75</p>
+                    <button class="w-full bg-[#2C2C2C] text-white py-3 rounded-lg text-sm font-bold uppercase tracking-widest hover:bg-[#D4A373] transition duration-300">Order Now</button>
+                </div>
+            </div>
+
+            <!-- Product 5: Pastries -->
+            <div class="product-card group rounded-2xl overflow-hidden shadow-sm">
+                <div class="product-image-container h-72">
+                    <img src="images/cin.jpg"/photo-1621236304195-069993787d7c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="cin" class="product-image w-full h-full object-cover">
+                </div>
+                <div class="p-6 text-center">
+                    <span class="text-xs uppercase tracking-widest text-stone-400 font-bold mb-2 block">Pastries</span>
+                    <h3 class="text-xl font-bold text-stone-800 mb-2">Cinnamon Swirl</h3>
+                    <p class="text-[#D4A373] font-bold text-lg mb-4">$5.50</p>
+                    <button class="w-full bg-[#2C2C2C] text-white py-3 rounded-lg text-sm font-bold uppercase tracking-widest hover:bg-[#D4A373] transition duration-300">Order Now</button>
+                </div>
+            </div>
+
+            <!-- Product 6: Cakes -->
+            <div class="product-card group rounded-2xl overflow-hidden shadow-sm">
+                <div class="product-image-container h-72">
+                    <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Berry Tart" class="product-image w-full h-full object-cover">
+                </div>
+                <div class="p-6 text-center">
+                    <span class="text-xs uppercase tracking-widest text-stone-400 font-bold mb-2 block">Cakes</span>
+                    <h3 class="text-xl font-bold text-stone-800 mb-2">Wild Berry Cream Cake</h3>
+                    <p class="text-[#D4A373] font-bold text-lg mb-4">$42.00</p>
+                    <button class="w-full bg-[#2C2C2C] text-white py-3 rounded-lg text-sm font-bold uppercase tracking-widest hover:bg-[#D4A373] transition duration-300">Order Now</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#2C2C2C] text-stone-400 py-16 px-6 mt-20">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-2">
+                <a href="index.html" class="text-2xl font-bold tracking-tighter text-white mb-6 block">
+                    FLOUR <span class="text-[#D4A373]">&</span> FLAME
+                </a>
+                <p class="max-w-xs mb-6">
+                    Freshness you can hear, taste, and smell. Artisanal methods for your daily bread.
+                </p>
+                <div class="flex space-x-4">
+                    <span class="hover:text-white cursor-pointer">Instagram</span>
+                    <span class="hover:text-white cursor-pointer">Facebook</span>
+                </div>
+            </div>
+            <div>
+                <h5 class="text-white font-bold mb-4">Visit Us</h5>
+                <p class="text-sm leading-loose">
+                    123 Hearthside Alley<br>
+                    Baker's District, NY 10001<br>
+                    Tue - Sun: 7am - 4pm
+                </p>
+            </div>
+            <div>
+                <h5 class="text-white font-bold mb-4">Quick Links</h5>
+                <ul class="text-sm space-y-2">
+                    <li><a href="index.html" class="hover:text-[#D4A373]">Home</a></li>
+                    <li><a href="about.html" class="hover:text-[#D4A373]">Our Story</a></li>
+                    <li><a href="products.html" class="hover:text-[#D4A373]">Boulangerie</a></li>
+                    <li><a href="contact.html" class="hover:text-[#D4A373]">Say Hello</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto border-t border-stone-800 mt-12 pt-8 text-center text-xs tracking-widest uppercase">
+            &copy; 2025 Flour & Flame Bakery. All Rights Reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
